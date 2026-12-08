@@ -73,7 +73,7 @@ Rules for the client:
 - The client SHOULD send the report before it sets `lastChunk` on the artifact. If it cannot, it puts the report on the first update of its next audio artifact.
 - If the client discards audio of more than one artifact, the list has one report for each of them. An artifact that did not start gets `none`.
 - The client MUST NOT send `partial` if it does not know the position. It sends `unknown`.
-- The client MAY send `complete` for a reply that it played to the end, on the update that opens the next artifact of the listener.
+- The client SHOULD send `complete` for each agent audio artifact that it played to the end since its last report, on the update that opens its next audio artifact. Without it, the agent cannot tell a reply that was heard in full from one it has no information about.
 - A later report for the same `artifactId` replaces the earlier one.
 
 The report is in the metadata of the update, not in the stored artifact. Thus a later `Task` snapshot does not show it.
